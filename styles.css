@@ -1,0 +1,159 @@
+/* Import Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+
+:root {
+    --bg-desktop: #06090e;
+    --bg-mobile: #f8f9fa;
+    --accent-blue: #229ED9;
+    --accent-blue-hover: #1e8ec3;
+    --accent-blue-glow: rgba(34, 158, 217, 0.4);
+    --text-primary: #ffffff;
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --transition: all 0.25s ease-in-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: var(--font-body);
+    background-color: var(--bg-desktop);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin: 0;
+}
+
+/* Background gradient for desktop view */
+body::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(34, 158, 217, 0.15) 0%, transparent 70%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Mobile Container */
+.mobile-container {
+    width: 100%;
+    height: 100%;
+    max-width: 440px;
+    background-color: var(--bg-mobile);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+    overflow: hidden; /* Prevent scrolling entirely */
+}
+
+/* Phone frame on desktop view */
+@media (min-width: 441px) {
+    .mobile-container {
+        border-radius: 40px;
+        border: 12px solid #141a24;
+        height: 92vh;
+        max-height: 900px;
+        box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
+    }
+}
+
+/* Image Wrapper: fills remaining height, centering the image */
+.image-wrapper {
+    flex: 1;
+    width: 100%;
+    min-height: 0; /* Important for flex child to shrink */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 12px 0 12px;
+    background-color: var(--bg-mobile);
+}
+
+.image-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain; /* Maintain aspect ratio and scale to fit */
+    display: block;
+}
+
+/* Button Wrapper at the bottom */
+.button-wrapper {
+    padding: 16px 20px 24px 20px;
+    background-color: var(--bg-mobile);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+/* Telegram Button */
+.btn-telegram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--accent-blue) 0%, #1a83b5 100%);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    padding: 18px 24px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 10px 25px var(--accent-blue-glow);
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+}
+
+.btn-telegram svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
+.btn-telegram:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 12px 30px rgba(34, 158, 217, 0.6);
+    background: linear-gradient(135deg, #35aae6 0%, var(--accent-blue) 100%);
+}
+
+.btn-telegram:active {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 5px 15px var(--accent-blue-glow);
+}
+
+/* Pulsing effect to invite interaction */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 10px 25px var(--accent-blue-glow);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 12px 30px rgba(34, 158, 217, 0.5);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 10px 25px var(--accent-blue-glow);
+    }
+}
